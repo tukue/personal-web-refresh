@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Github, ExternalLink, Lock } from 'lucide-react';
+import { Github, ExternalLink, Lock, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 type Project = {
@@ -11,11 +11,25 @@ type Project = {
   tags: string[];
   githubUrl?: string;
   demoUrl?: string;
+  androidReleasesUrl?: string;
   featured?: boolean;
   private?: boolean;
 };
 
 const projects: Project[] = [
+  {
+    title: 'Tigrigna & Amharic Language Learning',
+    description: 'An offline-first Android learning prototype for children to practice letters, numbers, and everyday words through audio, pictures, and interactive games.',
+    details: [
+      'Bilingual letter matching and letter-family practice with encouraging rewards',
+      'Offline lessons and audio where available, without requiring an account',
+      'Visit the public releases page for Android test build availability'
+    ],
+    tags: ['Independent Project', 'Android test app', 'TypeScript', 'Capacitor', 'GitHub Actions'],
+    androidReleasesUrl: 'https://github.com/tukue/language-learning-app-downloads/releases',
+    featured: true,
+    private: true
+  },
   {
     title: 'Real-Time Mobility — Stockholm Public Transport',
     description: 'A full-stack application connecting Stockholm\'s public transit data (SL Trafiklab APIs) to a responsive dashboard. Built with React + TypeScript on the frontend and Python FastAPI on the backend, containerized with Docker, and deployed via CI/CD.',
@@ -393,6 +407,20 @@ const Projects = () => {
                   >
                     <ExternalLink className="h-4 w-4" />
                     Live Demo
+                  </a>
+                </Button>
+              )}
+              {project.androidReleasesUrl && (
+                <Button size="sm" className="w-full mt-2 bg-amber-300 text-slate-950 hover:bg-amber-200 focus-visible:ring-amber-300" asChild>
+                  <a
+                    href={project.androidReleasesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2"
+                    aria-label={`View Android test releases for ${project.title}`}
+                  >
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    Android test releases
                   </a>
                 </Button>
               )}
