@@ -23,10 +23,10 @@ const projects: Project[] = [
     details: [
       'Bilingual letter matching and letter-family practice with encouraging rewards',
       'Offline lessons and audio where available, without requiring an account',
-      'Visit the public releases page for Android test build availability'
+      'Visit the Android test release page for build availability'
     ],
     tags: ['Independent Project', 'Android test app', 'TypeScript', 'Capacitor', 'GitHub Actions'],
-    androidReleasesUrl: 'https://github.com/tukue/language-learning-app-downloads/releases',
+    androidReleasesUrl: 'https://github.com/tukue/personal-web-refresh/releases/tag/language-app-android-test',
     featured: true,
     private: true
   },
@@ -417,10 +417,10 @@ const Projects = () => {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-2"
-                    aria-label={`View Android test releases for ${project.title}`}
+                    aria-label={`View Android test release for ${project.title}`}
                   >
                     <Download className="h-4 w-4" aria-hidden="true" />
-                    Android test releases
+                    Android test release
                   </a>
                 </Button>
               )}

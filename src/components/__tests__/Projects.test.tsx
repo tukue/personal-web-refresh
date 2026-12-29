@@ -3,14 +3,14 @@ import { render, screen } from '@testing-library/react';
 import Projects from '../Projects';
 
 describe('Projects Android testing link', () => {
-  it('links to public Android test releases rather than the private source or a web demo', () => {
+  it('links to public Android test release rather than the private source or a web demo', () => {
     render(<Projects />);
     expect(screen.getByText('Tigrigna & Amharic Language Learning')).toBeTruthy();
     expect(screen.getByText('Android test app')).toBeTruthy();
     const link = screen.getByRole('link', {
-      name: 'View Android test releases for Tigrigna & Amharic Language Learning',
+      name: 'View Android test release for Tigrigna & Amharic Language Learning',
     });
-    expect(link.getAttribute('href')).toBe('https://github.com/tukue/language-learning-app-downloads/releases');
+    expect(link.getAttribute('href')).toBe('https://github.com/tukue/personal-web-refresh/releases/tag/language-app-android-test');
     expect(link.getAttribute('target')).toBe('_blank');
     expect(link.getAttribute('rel')).toBe('noopener noreferrer');
     // The test app is not a web demo or a link into its private source repository.
