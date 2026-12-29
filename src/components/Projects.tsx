@@ -1,7 +1,7 @@
 import React from 'react';
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { Github, ExternalLink, Lock } from 'lucide-react';
+import { Github, ExternalLink, Lock, Download } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 type Project = {
@@ -11,11 +11,25 @@ type Project = {
   tags: string[];
   githubUrl?: string;
   demoUrl?: string;
+  androidReleasesUrl?: string;
   featured?: boolean;
   private?: boolean;
 };
 
 const projects: Project[] = [
+  {
+    title: 'Tigrigna & Amharic Language Learning',
+    description: 'An offline-first Android learning prototype for children to practice letters, numbers, and everyday words through audio, pictures, and interactive games.',
+    details: [
+      'Bilingual letter matching and letter-family practice with encouraging rewards',
+      'Offline lessons and audio where available, without requiring an account',
+      'Visit the Android test release page for build availability'
+    ],
+    tags: ['Independent Project', 'Android test app', 'TypeScript', 'Capacitor', 'GitHub Actions'],
+    androidReleasesUrl: 'https://github.com/tukue/personal-web-refresh/releases/tag/language-app-android-test',
+    featured: true,
+    private: true
+  },
   {
     title: 'Real-Time Mobility — Stockholm Public Transport',
     description: 'A full-stack application connecting Stockholm\'s public transit data (SL Trafiklab APIs) to a responsive dashboard. Built with React + TypeScript on the frontend and Python FastAPI on the backend, containerized with Docker, and deployed via CI/CD.',
@@ -323,7 +337,7 @@ const Projects = () => {
       <h2 className="text-3xl font-bold text-center mb-12 tracking-tight sm:text-4xl">My Projects</h2>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {projects.map((project) => (
-          <Card key={project.title} className="flex flex-col h-full border-2 border-transparent hover:border-primary/30 dark:hover:border-primary/20 transition-all duration-300 transform hover:-translate-y-1">
+          <Card key={project.title} role="article" aria-label={project.title} className="flex flex-col h-full border-2 border-transparent hover:border-primary/30 dark:hover:border-primary/20 transition-all duration-300 transform hover:-translate-y-1">
             <CardHeader className="pb-2">
               <div className="flex justify-between items-start">
                 <CardTitle className="text-xl">
@@ -393,6 +407,20 @@ const Projects = () => {
                   >
                     <ExternalLink className="h-4 w-4" />
                     Live Demo
+                  </a>
+                </Button>
+              )}
+              {project.androidReleasesUrl && (
+                <Button size="sm" className="w-full mt-2 bg-amber-300 text-slate-950 hover:bg-amber-200 focus-visible:ring-amber-300" asChild>
+                  <a
+                    href={project.androidReleasesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2"
+                    aria-label={`View Android test release for ${project.title}`}
+                  >
+                    <Download className="h-4 w-4" aria-hidden="true" />
+                    Android test release
                   </a>
                 </Button>
               )}
