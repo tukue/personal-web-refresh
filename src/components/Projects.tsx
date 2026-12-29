@@ -337,7 +337,7 @@ const Projects = () => {
       <h2 className="text-3xl font-bold text-center mb-12 tracking-tight sm:text-4xl">My Projects</h2>
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
         {projects.map((project) => (
-          <Card key={project.title} className="flex flex-col h-full border-2 border-transparent hover:border-primary/30 dark:hover:border-primary/20 transition-all duration-300 transform hover:-translate-y-1">
+          <Card key={project.title} role="article" aria-label={project.title} className="flex flex-col h-full border-2 border-transparent hover:border-primary/30 dark:hover:border-primary/20 transition-all duration-300 transform hover:-translate-y-1">
             <CardHeader className="pb-2">
               <div className="flex justify-between items-start">
                 <CardTitle className="text-xl">
