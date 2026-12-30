@@ -22,3 +22,10 @@
   from = "/*"
   to = "/index.html"
   status = 200
+
+[[headers]]
+  for = "/downloads/Tigrigna-0.1.11-preview.apk"
+  [headers.values]
+    Content-Type = "application/vnd.android.package-archive"
+    Content-Disposition = 'attachment; filename="Tigrigna-0.1.11-preview.apk"'
+    X-Content-Type-Options = "nosniff"
