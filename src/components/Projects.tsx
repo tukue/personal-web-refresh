@@ -11,12 +11,14 @@ type Project = {
   tags: string[];
   githubUrl?: string;
   demoUrl?: string;
+  apkDownloadPath?: `/${string}.apk`;
+  installHelpPath?: string;
   androidReleasesUrl?: string;
   featured?: boolean;
   private?: boolean;
 };
 
-const projects: Project[] = [
+const defaultProjects: Project[] = [
   {
     title: 'Tigrigna & Amharic Language Learning',
     description: 'An offline-first Android learning prototype for children to practice letters, numbers, and everyday words through audio, pictures, and interactive games.',
@@ -26,6 +28,8 @@ const projects: Project[] = [
       'Android 7.0 or newer · Preview 0.1.11 · 6.2 MB'
     ],
     tags: ['Independent Project', 'Android test app', 'TypeScript', 'Capacitor', 'GitHub Actions'],
+    apkDownloadPath: '/downloads/Tigrigna-0.1.11-preview.apk',
+    installHelpPath: '/download',
     androidReleasesUrl: 'https://github.com/tukue/personal-web-refresh/releases/tag/language-app-android-test',
     featured: true,
     private: true
@@ -331,7 +335,7 @@ const projects: Project[] = [
   }
 ];
 
-const Projects = () => {
+const Projects = ({ projects = defaultProjects }: { projects?: readonly Project[] }) => {
   return (
     <section id="projects" className="py-20">
       <h2 className="text-3xl font-bold text-center mb-12 tracking-tight sm:text-4xl">My Projects</h2>
@@ -410,18 +414,24 @@ const Projects = () => {
                   </a>
                 </Button>
               )}
-              {project.androidReleasesUrl && (
+              {(project.apkDownloadPath || project.androidReleasesUrl || project.installHelpPath) && (
                 <div className="w-full text-center">
-                  <Button className="w-full min-h-12 bg-amber-300 text-slate-950 hover:bg-amber-200 focus-visible:ring-amber-300" asChild>
-                    <a href="/downloads/Tigrigna-0.1.11-preview.apk" download="Tigrigna-0.1.11-preview.apk">
-                      <Download className="h-5 w-5 mr-2" aria-hidden="true" />
-                      Download Android APK
-                    </a>
-                  </Button>
+                  {project.apkDownloadPath && (
+                    <Button className="w-full min-h-12 bg-amber-300 text-slate-950 hover:bg-amber-200 focus-visible:ring-amber-300" asChild>
+                      <a href={project.apkDownloadPath} download={project.apkDownloadPath.split('/').pop()}>
+                        <Download className="h-5 w-5 mr-2" aria-hidden="true" />
+                        Download Android APK
+                      </a>
+                    </Button>
+                  )}
                   <div className="flex flex-wrap justify-evenly text-sm underline underline-offset-4">
-                    <a href="/download" className="p-3">Install help</a>
-                    <a href={project.androidReleasesUrl} className="p-3" target="_blank" rel="noopener noreferrer"
-                      aria-label={`View Android test release for ${project.title}`}>GitHub release</a>
+                    {project.installHelpPath && (
+                      <a href={project.installHelpPath} className="p-3">Install help</a>
+                    )}
+                    {project.androidReleasesUrl && (
+                      <a href={project.androidReleasesUrl} className="p-3" target="_blank" rel="noopener noreferrer"
+                        aria-label={`View Android test release for ${project.title}`}>GitHub release</a>
+                    )}
                   </div>
                 </div>
               )}

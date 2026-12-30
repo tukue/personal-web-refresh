@@ -25,6 +25,24 @@ describe('Projects Android testing link', () => {
     expect(card.queryByRole('link', { name: 'GitHub repository for Tigrigna & Amharic Language Learning' })).toBeNull();
   });
 
+  it('keeps release links, APKs and install help scoped to their own project', () => {
+    render(<Projects projects={[
+      { title: 'Release only', description: 'First app', tags: [], androidReleasesUrl: '/releases' },
+      { title: 'Direct download', description: 'Second app', tags: [], apkDownloadPath: '/files/Other.apk' },
+    ]} />);
+
+    const release = within(screen.getByRole('article', { name: 'Release only' }));
+    expect(release.getByRole('link').getAttribute('href')).toBe('/releases');
+    expect(release.queryByRole('link', { name: 'Download Android APK' })).toBeNull();
+    expect(release.queryByRole('link', { name: 'Install help' })).toBeNull();
+
+    const direct = within(screen.getByRole('article', { name: 'Direct download' }));
+    const apk = direct.getByRole('link', { name: 'Download Android APK' });
+    expect(apk.getAttribute('href')).toBe('/files/Other.apk');
+    expect(apk.getAttribute('download')).toBe('Other.apk');
+    expect(direct.queryByRole('link', { name: 'Install help' })).toBeNull();
+  });
+
   it('preserves the existing live project and code links', () => {
     render(<Projects />);
     expect(screen.getByRole('link', { name: 'Live demo for Real-Time Mobility — Stockholm Public Transport' }).getAttribute('href'))
