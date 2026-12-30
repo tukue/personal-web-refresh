@@ -8,6 +8,10 @@ describe('Projects Android testing link', () => {
     const card = within(screen.getByRole('article', { name: 'Tigrigna & Amharic Language Learning' }));
     expect(card.getByRole('heading', { name: 'Tigrigna & Amharic Language Learning' })).toBeTruthy();
     expect(card.getByText('Android test app')).toBeTruthy();
+    const apk = card.getByRole('link', { name: 'Download Android APK' });
+    expect(apk.getAttribute('href')).toBe('/downloads/Tigrigna-0.1.11-preview.apk');
+    expect(apk.getAttribute('download')).toBe('Tigrigna-0.1.11-preview.apk');
+    expect(card.getByRole('link', { name: 'Install help' }).getAttribute('href')).toBe('/download');
     const link = card.getByRole('link', {
       name: 'View Android test release for Tigrigna & Amharic Language Learning',
     });

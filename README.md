@@ -83,9 +83,9 @@ The site is a single-page application (SPA) with the following structure:
 
 ## Language learning app for Android
 
-Open the [Android beta release](https://github.com/tukue/personal-web-refresh/releases/tag/language-app-android-test) and select **Download the Android APK**. Version 0.1.11 installs alongside the regular app on Android 7.0 or newer.
+Visit [the mobile download page](https://tukue-profile.netlify.app/download) or open the [Android beta release](https://github.com/tukue/personal-web-refresh/releases/tag/language-app-android-test) and select **Download the Android APK**. Version 0.1.11 installs alongside the regular app on Android 7.0 or newer.
 
-The [preview APK](downloads/Tigrigna-0.1.11-preview.apk) is also available in this repository.
+The [preview APK](public/downloads/Tigrigna-0.1.11-preview.apk) is also available in this repository.
 
 ## Development
 

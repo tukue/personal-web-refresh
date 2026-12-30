@@ -23,7 +23,7 @@ const projects: Project[] = [
     details: [
       'Bilingual letter matching and letter-family practice with encouraging rewards',
       'Offline lessons and audio where available, without requiring an account',
-      'Visit the Android test release page for build availability'
+      'Android 7.0 or newer · Preview 0.1.11 · 6.2 MB'
     ],
     tags: ['Independent Project', 'Android test app', 'TypeScript', 'Capacitor', 'GitHub Actions'],
     androidReleasesUrl: 'https://github.com/tukue/personal-web-refresh/releases/tag/language-app-android-test',
@@ -411,18 +411,19 @@ const Projects = () => {
                 </Button>
               )}
               {project.androidReleasesUrl && (
-                <Button size="sm" className="w-full mt-2 bg-amber-300 text-slate-950 hover:bg-amber-200 focus-visible:ring-amber-300" asChild>
-                  <a
-                    href={project.androidReleasesUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center justify-center gap-2"
-                    aria-label={`View Android test release for ${project.title}`}
-                  >
-                    <Download className="h-4 w-4" aria-hidden="true" />
-                    Android test release
-                  </a>
-                </Button>
+                <div className="w-full text-center">
+                  <Button className="w-full min-h-12 bg-amber-300 text-slate-950 hover:bg-amber-200 focus-visible:ring-amber-300" asChild>
+                    <a href="/downloads/Tigrigna-0.1.11-preview.apk" download="Tigrigna-0.1.11-preview.apk">
+                      <Download className="h-5 w-5 mr-2" aria-hidden="true" />
+                      Download Android APK
+                    </a>
+                  </Button>
+                  <div className="flex flex-wrap justify-evenly text-sm underline underline-offset-4">
+                    <a href="/download" className="p-3">Install help</a>
+                    <a href={project.androidReleasesUrl} className="p-3" target="_blank" rel="noopener noreferrer"
+                      aria-label={`View Android test release for ${project.title}`}>GitHub release</a>
+                  </div>
+                </div>
               )}
               {project.githubUrl && !project.private && (
                 <Button variant="outline" size="sm" className="w-full mt-2" asChild>
