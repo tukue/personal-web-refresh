@@ -81,6 +81,12 @@ The site is a single-page application (SPA) with the following structure:
 | MetaFlow — Metabolic Health App 🔒 | Coaching, habits, tracking and guidance for metabolic wellbeing — [Live Demo](https://metabol-balance-app-pdur.vercel.app/) | Private — demo only |
 | FitShop — Multi-Tenant E-commerce 🔒 | Next.js 16 + Neon Postgres + Stripe — isolated merchant storefronts, subscription billing — [Live Demo](https://ecommerce-app-ecru-nine.vercel.app/) | Private — demo only |
 
+## Language learning app for Android
+
+Open the [Android beta release](https://github.com/tukue/personal-web-refresh/releases/tag/language-app-android-test) and select **Download the Android APK**. Version 0.1.11 installs alongside the regular app on Android 7.0 or newer.
+
+The [preview APK](downloads/Tigrigna-0.1.11-preview.apk) is also available in this repository.
+
 ## Development
 
 ```sh
