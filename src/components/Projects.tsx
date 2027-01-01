@@ -18,11 +18,12 @@ type Project = {
 
 const projects: Project[] = [
   {
-    title: 'Tigrigna & Amharic Language Learning',
-    description: 'An offline-first Android learning prototype for children to practice letters, numbers, and everyday words through audio, pictures, and interactive games.',
+    title: 'Heritage Language Learning for Kids',
+    description: 'An offline-first Android learning prototype for children in diaspora families to discover, practice, and stay connected to their heritage languages, starting with Tigrigna and Amharic.',
     details: [
-      'Bilingual letter matching and letter-family practice with encouraging rewards',
-      'Offline lessons and audio where available, without requiring an account',
+      'Letters, numbers, and everyday words through pictures, interactive games, and audio where available',
+      'Offline letter-family practice and encouraging rewards, without requiring an account',
+      'Designed to support more heritage languages over time',
       'Visit the Android test release page for build availability'
     ],
     tags: ['Independent Project', 'Android test app', 'TypeScript', 'Capacitor', 'GitHub Actions'],
