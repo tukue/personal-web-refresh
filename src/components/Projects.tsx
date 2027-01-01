@@ -18,7 +18,7 @@ type Project = {
 
 const projects: Project[] = [
   {
-    title: 'Language Learning for Kids',
+    title: 'Tigrigna & Amharic Language Learning',
     description: 'An offline-first Android learning prototype for children, especially those in diaspora families, to learn Tigrigna and Amharic.',
     details: [
       'Letters, numbers, and everyday words through pictures, interactive games, and audio where available',
