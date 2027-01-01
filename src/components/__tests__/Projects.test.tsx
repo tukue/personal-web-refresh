@@ -5,11 +5,13 @@ import Projects from '../Projects';
 describe('Projects Android testing link', () => {
   it('links to public Android test release rather than the private source or a web demo', () => {
     render(<Projects />);
-    const card = within(screen.getByRole('article', { name: 'Tigrigna & Amharic Language Learning' }));
-    expect(card.getByRole('heading', { name: 'Tigrigna & Amharic Language Learning' })).toBeTruthy();
+    const card = within(screen.getByRole('article', { name: 'Heritage Language Learning for Kids' }));
+    expect(card.getByRole('heading', { name: 'Heritage Language Learning for Kids' })).toBeTruthy();
     expect(card.getByText('Android test app')).toBeTruthy();
+    expect(card.getByText(/children in diaspora families.*starting with Tigrigna and Amharic/)).toBeTruthy();
+    expect(card.getByText('Designed to support more heritage languages over time')).toBeTruthy();
     const link = card.getByRole('link', {
-      name: 'View Android test release for Tigrigna & Amharic Language Learning',
+      name: 'View Android test release for Heritage Language Learning for Kids',
     });
     expect(link.getAttribute('href')).toBe('https://github.com/tukue/personal-web-refresh/releases/tag/language-app-android-test');
     expect(link.getAttribute('target')).toBe('_blank');
@@ -17,8 +19,8 @@ describe('Projects Android testing link', () => {
     // The test app is not a web demo or a link into its private source repository.
     expect(card.queryByRole('link', { name: 'Live Demo' })).toBeNull();
     expect(card.queryByRole('link', { name: 'View Code' })).toBeNull();
-    expect(card.queryByRole('link', { name: 'Live demo for Tigrigna & Amharic Language Learning' })).toBeNull();
-    expect(card.queryByRole('link', { name: 'GitHub repository for Tigrigna & Amharic Language Learning' })).toBeNull();
+    expect(card.queryByRole('link', { name: 'Live demo for Heritage Language Learning for Kids' })).toBeNull();
+    expect(card.queryByRole('link', { name: 'GitHub repository for Heritage Language Learning for Kids' })).toBeNull();
   });
 
   it('preserves the existing live project and code links', () => {
